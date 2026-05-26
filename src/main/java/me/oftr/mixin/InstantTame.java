@@ -1,5 +1,6 @@
 package me.oftr.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.animal.feline.Cat;
 import net.minecraft.world.entity.animal.nautilus.AbstractNautilus;
@@ -10,8 +11,8 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin({Cat.class, Wolf.class, AbstractNautilus.class})
 public class InstantTame {
-	@Redirect(at = @At(value = "INVOKE", target = "Lnet/minecraft/util/RandomSource;nextInt(I)I"), method = "tryToTame")
-	private int AlwaysTame(RandomSource random, int bound) {
+	@ModifyExpressionValue(method = "tryToTame", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/RandomSource;nextInt(I)I"))
+	private int AlwaysTame(int original) {
 		return 0;
 	}
 }
